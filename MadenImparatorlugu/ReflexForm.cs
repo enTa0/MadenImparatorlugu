@@ -29,13 +29,13 @@ namespace MadenImparatorlugu
             }
             else if (level == 2)
             {
-                speed = 8;
-                pnlTarget.Width = 55;
+                speed = 10;
+                pnlTarget.Width = 45;
             }
             else
             {
-                speed = 9;
-                pnlTarget.Width = 45;
+                speed = 15;
+                pnlTarget.Width = 30;
             }
         }
         private void ReflexForm_Load(object sender, EventArgs e)

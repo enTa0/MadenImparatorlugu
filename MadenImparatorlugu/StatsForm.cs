@@ -65,6 +65,24 @@ namespace MadenImparatorlugu
             chart.Series.Add(series);
             chart.Titles.Add("Maden Envanteri");
 
+
+            chart.BackColor = Color.FromArgb(28, 36, 49);
+            area.BackColor = Color.FromArgb(28, 36, 49);
+
+            area.AxisX.LabelStyle.ForeColor = Color.White;
+            area.AxisY.LabelStyle.ForeColor = Color.White;
+            area.AxisY.TitleForeColor = Color.White;
+
+            area.AxisX.LineColor = Color.Gray;
+            area.AxisY.LineColor = Color.Gray;
+
+            area.AxisX.MajorGrid.Enabled = false;
+            area.AxisY.MajorGrid.LineColor = Color.FromArgb(49, 62, 80);
+
+            series.LabelForeColor = Color.White;
+
+            chart.Titles[0].ForeColor = Color.White;
+
             pnlChart.Controls.Add(chart);
         }
 

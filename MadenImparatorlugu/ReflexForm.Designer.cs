@@ -63,6 +63,7 @@
             // 
             // pnlTrack
             // 
+            pnlTrack.BackColor = Color.FromArgb(37, 46, 61);
             pnlTrack.Controls.Add(pnlMarker);
             pnlTrack.Controls.Add(pnlTarget);
             pnlTrack.ForeColor = Color.Gray;
@@ -73,7 +74,7 @@
             // 
             // pnlMarker
             // 
-            pnlMarker.BackColor = Color.White;
+            pnlMarker.BackColor = Color.WhiteSmoke;
             pnlMarker.Location = new Point(0, 0);
             pnlMarker.Name = "pnlMarker";
             pnlMarker.Size = new Size(8, 44);
@@ -81,7 +82,7 @@
             // 
             // pnlTarget
             // 
-            pnlTarget.BackColor = Color.SeaGreen;
+            pnlTarget.BackColor = Color.FromArgb(42, 157, 105);
             pnlTarget.Location = new Point(155, 4);
             pnlTarget.Name = "pnlTarget";
             pnlTarget.Size = new Size(70, 36);
@@ -89,7 +90,11 @@
             // 
             // btnAction
             // 
-            btnAction.BackColor = Color.Goldenrod;
+            btnAction.BackColor = Color.FromArgb(234, 181, 77);
+            btnAction.FlatAppearance.BorderSize = 0;
+            btnAction.FlatStyle = FlatStyle.Flat;
+            btnAction.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 162);
+            btnAction.ForeColor = Color.Black;
             btnAction.Location = new Point(40, 165);
             btnAction.Name = "btnAction";
             btnAction.Size = new Size(380, 45);
@@ -107,7 +112,7 @@
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.FromArgb(32, 37, 45);
+            BackColor = Color.FromArgb(16, 20, 28);
             ClientSize = new Size(462, 243);
             Controls.Add(btnAction);
             Controls.Add(pnlTrack);

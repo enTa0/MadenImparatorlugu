@@ -119,7 +119,7 @@
             // 
             // pnlChart
             // 
-            pnlChart.BackColor = Color.White;
+            pnlChart.BackColor = Color.FromArgb(28, 36, 49);
             pnlChart.ForeColor = SystemColors.ControlText;
             pnlChart.Location = new Point(25, 130);
             pnlChart.Name = "pnlChart";
@@ -128,7 +128,10 @@
             // 
             // btnExport
             // 
-            btnExport.BackColor = Color.Goldenrod;
+            btnExport.BackColor = Color.FromArgb(234, 181, 77);
+            btnExport.FlatAppearance.BorderSize = 0;
+            btnExport.FlatStyle = FlatStyle.Flat;
+            btnExport.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold);
             btnExport.Location = new Point(25, 440);
             btnExport.Name = "btnExport";
             btnExport.Size = new Size(310, 40);
@@ -139,7 +142,11 @@
             // 
             // btnBack
             // 
-            btnBack.BackColor = Color.Gainsboro;
+            btnBack.BackColor = Color.FromArgb(49, 62, 80);
+            btnBack.FlatAppearance.BorderSize = 0;
+            btnBack.FlatStyle = FlatStyle.Flat;
+            btnBack.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold);
+            btnBack.ForeColor = Color.White;
             btnBack.Location = new Point(365, 440);
             btnBack.Name = "btnBack";
             btnBack.Size = new Size(310, 40);
@@ -152,7 +159,7 @@
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.FromArgb(32, 37, 45);
+            BackColor = Color.FromArgb(16, 20, 28);
             ClientSize = new Size(702, 493);
             Controls.Add(btnBack);
             Controls.Add(btnExport);

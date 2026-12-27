@@ -29,28 +29,31 @@
         private void InitializeComponent()
         {
             components = new System.ComponentModel.Container();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(GameForm));
             menuStrip1 = new MenuStrip();
             menuGame = new ToolStripMenuItem();
             menuSave = new ToolStripMenuItem();
             menuBack = new ToolStripMenuItem();
-            grpPlayer = new GroupBox();
+            grpPlayer = new Panel();
             lblLevel = new Label();
             lblScore = new Label();
             lblMoney = new Label();
             lblPlayer = new Label();
-            grpMining = new GroupBox();
+            grpMining = new Panel();
             lblMiningFeedback = new Label();
             prgLevel = new ProgressBar();
             btnReflex = new Button();
             btnMine = new Button();
             lblMinePower = new Label();
             lblCurrentOre = new Label();
-            grpInventory = new GroupBox();
+            grpInventory = new Panel();
+            lblInventoryTitle = new Label();
             btnSell = new Button();
             lblGold = new Label();
             lblSilver = new Label();
             lblCopper = new Label();
-            grpUpgrade = new GroupBox();
+            grpUpgrade = new Panel();
+            lblUpgradeTitle = new Label();
             lblNextLevel = new Label();
             lblProduction = new Label();
             btnBuyMachine = new Button();
@@ -67,6 +70,7 @@
             // 
             // menuStrip1
             // 
+            menuStrip1.BackColor = Color.FromArgb(28, 36, 49);
             menuStrip1.ImageScalingSize = new Size(20, 20);
             menuStrip1.Items.AddRange(new ToolStripItem[] { menuGame });
             menuStrip1.Location = new Point(0, 0);
@@ -78,6 +82,7 @@
             // menuGame
             // 
             menuGame.DropDownItems.AddRange(new ToolStripItem[] { menuSave, menuBack });
+            menuGame.ForeColor = Color.White;
             menuGame.Name = "menuGame";
             menuGame.Size = new Size(57, 24);
             menuGame.Text = "Oyun";
@@ -98,7 +103,7 @@
             // 
             // grpPlayer
             // 
-            grpPlayer.BackColor = Color.FromArgb(39, 47, 58);
+            grpPlayer.BackColor = Color.FromArgb(28, 36, 49);
             grpPlayer.Controls.Add(lblLevel);
             grpPlayer.Controls.Add(lblScore);
             grpPlayer.Controls.Add(lblMoney);
@@ -108,51 +113,58 @@
             grpPlayer.Name = "grpPlayer";
             grpPlayer.Size = new Size(1040, 90);
             grpPlayer.TabIndex = 1;
-            grpPlayer.TabStop = false;
             grpPlayer.Text = "Oyuncu Bilgileri";
             // 
             // lblLevel
             // 
-            lblLevel.AutoSize = true;
-            lblLevel.Font = new Font("Segoe UI", 10.8F, FontStyle.Regular, GraphicsUnit.Point, 162);
-            lblLevel.Location = new Point(805, 35);
+            lblLevel.BackColor = Color.FromArgb(37, 46, 61);
+            lblLevel.Font = new Font("Segoe UI", 13.2000008F, FontStyle.Bold);
+            lblLevel.ForeColor = Color.LightSkyBlue;
+            lblLevel.Location = new Point(790, 15);
             lblLevel.Name = "lblLevel";
-            lblLevel.Size = new Size(81, 25);
+            lblLevel.Size = new Size(240, 60);
             lblLevel.TabIndex = 3;
             lblLevel.Text = "Seviye: 1";
+            lblLevel.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // lblScore
             // 
-            lblScore.AutoSize = true;
-            lblScore.Font = new Font("Segoe UI", 10.8F, FontStyle.Regular, GraphicsUnit.Point, 162);
-            lblScore.Location = new Point(545, 35);
+            lblScore.BackColor = Color.FromArgb(37, 46, 61);
+            lblScore.Font = new Font("Segoe UI", 13.2000008F, FontStyle.Bold);
+            lblScore.ForeColor = Color.Goldenrod;
+            lblScore.Location = new Point(530, 15);
             lblScore.Name = "lblScore";
-            lblScore.Size = new Size(70, 25);
+            lblScore.Size = new Size(240, 60);
             lblScore.TabIndex = 2;
             lblScore.Text = "Puan: 0";
+            lblScore.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // lblMoney
             // 
-            lblMoney.AutoSize = true;
-            lblMoney.Font = new Font("Segoe UI", 10.8F, FontStyle.Regular, GraphicsUnit.Point, 162);
-            lblMoney.Location = new Point(285, 35);
+            lblMoney.BackColor = Color.FromArgb(37, 46, 61);
+            lblMoney.Font = new Font("Segoe UI", 13.2000008F, FontStyle.Bold);
+            lblMoney.ForeColor = Color.PaleGreen;
+            lblMoney.Location = new Point(270, 15);
             lblMoney.Name = "lblMoney";
-            lblMoney.Size = new Size(79, 25);
+            lblMoney.Size = new Size(240, 60);
             lblMoney.TabIndex = 1;
             lblMoney.Text = "Para: 0 ₺";
+            lblMoney.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // lblPlayer
             // 
-            lblPlayer.AutoSize = true;
-            lblPlayer.Font = new Font("Segoe UI", 10.8F, FontStyle.Regular, GraphicsUnit.Point, 162);
-            lblPlayer.Location = new Point(25, 35);
+            lblPlayer.BackColor = Color.FromArgb(37, 46, 61);
+            lblPlayer.Font = new Font("Segoe UI", 13.2000008F, FontStyle.Bold);
+            lblPlayer.Location = new Point(10, 15);
             lblPlayer.Name = "lblPlayer";
-            lblPlayer.Size = new Size(77, 25);
+            lblPlayer.Size = new Size(240, 60);
             lblPlayer.TabIndex = 0;
             lblPlayer.Text = "Oyuncu:";
+            lblPlayer.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // grpMining
             // 
+            grpMining.BackColor = Color.FromArgb(23, 29, 40);
             grpMining.Controls.Add(lblMiningFeedback);
             grpMining.Controls.Add(prgLevel);
             grpMining.Controls.Add(btnReflex);
@@ -164,33 +176,34 @@
             grpMining.Name = "grpMining";
             grpMining.Size = new Size(500, 430);
             grpMining.TabIndex = 2;
-            grpMining.TabStop = false;
             grpMining.Text = "Madencilik";
             // 
             // lblMiningFeedback
             // 
             lblMiningFeedback.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 162);
             lblMiningFeedback.ForeColor = Color.Goldenrod;
-            lblMiningFeedback.Location = new Point(50, 360);
+            lblMiningFeedback.Location = new Point(50, 370);
             lblMiningFeedback.Name = "lblMiningFeedback";
-            lblMiningFeedback.Size = new Size(400, 28);
+            lblMiningFeedback.Size = new Size(400, 24);
             lblMiningFeedback.TabIndex = 5;
             lblMiningFeedback.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // prgLevel
             // 
-            prgLevel.Location = new Point(50, 395);
+            prgLevel.Location = new Point(50, 400);
             prgLevel.Name = "prgLevel";
-            prgLevel.Size = new Size(400, 16);
+            prgLevel.Size = new Size(400, 14);
             prgLevel.TabIndex = 4;
             // 
             // btnReflex
             // 
-            btnReflex.BackColor = Color.Gainsboro;
-            btnReflex.ForeColor = Color.Black;
-            btnReflex.Location = new Point(50, 305);
+            btnReflex.BackColor = Color.FromArgb(49, 62, 80);
+            btnReflex.FlatAppearance.BorderSize = 0;
+            btnReflex.FlatStyle = FlatStyle.Flat;
+            btnReflex.ForeColor = Color.White;
+            btnReflex.Location = new Point(50, 320);
             btnReflex.Name = "btnReflex";
-            btnReflex.Size = new Size(400, 50);
+            btnReflex.Size = new Size(400, 45);
             btnReflex.TabIndex = 3;
             btnReflex.Text = "Refleks Mini Oyunu";
             btnReflex.UseVisualStyleBackColor = false;
@@ -199,15 +212,20 @@
             // btnMine
             // 
             btnMine.BackColor = Color.Goldenrod;
+            btnMine.BackgroundImage = (Image)resources.GetObject("btnMine.BackgroundImage");
+            btnMine.BackgroundImageLayout = ImageLayout.Stretch;
             btnMine.Cursor = Cursors.Hand;
+            btnMine.FlatAppearance.BorderColor = Color.FromArgb(230, 180, 65);
+            btnMine.FlatAppearance.BorderSize = 3;
             btnMine.FlatStyle = FlatStyle.Flat;
-            btnMine.Font = new Font("Segoe UI", 19.8000011F, FontStyle.Bold, GraphicsUnit.Point, 162);
-            btnMine.ForeColor = Color.Black;
-            btnMine.Location = new Point(50, 125);
+            btnMine.Font = new Font("Segoe UI", 16.8000011F, FontStyle.Bold, GraphicsUnit.Point, 162);
+            btnMine.ForeColor = Color.White;
+            btnMine.Location = new Point(50, 115);
             btnMine.Name = "btnMine";
-            btnMine.Size = new Size(400, 160);
+            btnMine.Size = new Size(400, 195);
             btnMine.TabIndex = 2;
-            btnMine.Text = "⛏ MADEN KAZ";
+            btnMine.Text = "MADEN KAZ";
+            btnMine.TextAlign = ContentAlignment.MiddleRight;
             btnMine.UseVisualStyleBackColor = false;
             btnMine.Click += btnMine_Click;
             // 
@@ -223,7 +241,7 @@
             // 
             // lblCurrentOre
             // 
-            lblCurrentOre.BackColor = Color.FromArgb(29, 33, 41);
+            lblCurrentOre.BackColor = Color.FromArgb(23, 29, 40);
             lblCurrentOre.Font = new Font("Segoe UI", 22.2F, FontStyle.Bold, GraphicsUnit.Point, 162);
             lblCurrentOre.ForeColor = Color.Goldenrod;
             lblCurrentOre.Location = new Point(20, 30);
@@ -235,7 +253,8 @@
             // 
             // grpInventory
             // 
-            grpInventory.BackColor = Color.FromArgb(39, 47, 58);
+            grpInventory.BackColor = Color.FromArgb(28, 36, 49);
+            grpInventory.Controls.Add(lblInventoryTitle);
             grpInventory.Controls.Add(btnSell);
             grpInventory.Controls.Add(lblGold);
             grpInventory.Controls.Add(lblSilver);
@@ -245,13 +264,26 @@
             grpInventory.Name = "grpInventory";
             grpInventory.Size = new Size(230, 430);
             grpInventory.TabIndex = 3;
-            grpInventory.TabStop = false;
             grpInventory.Text = "Envanter";
+            // 
+            // lblInventoryTitle
+            // 
+            lblInventoryTitle.AutoSize = true;
+            lblInventoryTitle.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 162);
+            lblInventoryTitle.Location = new Point(20, 15);
+            lblInventoryTitle.Name = "lblInventoryTitle";
+            lblInventoryTitle.Size = new Size(117, 28);
+            lblInventoryTitle.TabIndex = 4;
+            lblInventoryTitle.Text = "ENVANTER";
             // 
             // btnSell
             // 
-            btnSell.BackColor = Color.Goldenrod;
-            btnSell.ForeColor = Color.Black;
+            btnSell.BackColor = Color.FromArgb(41, 107, 80);
+            btnSell.Cursor = Cursors.Hand;
+            btnSell.FlatAppearance.BorderSize = 0;
+            btnSell.FlatStyle = FlatStyle.Flat;
+            btnSell.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 162);
+            btnSell.ForeColor = Color.White;
             btnSell.Location = new Point(20, 350);
             btnSell.Name = "btnSell";
             btnSell.Size = new Size(190, 45);
@@ -262,40 +294,44 @@
             // 
             // lblGold
             // 
-            lblGold.AutoSize = true;
+            lblGold.BackColor = Color.FromArgb(37, 46, 61);
             lblGold.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold);
             lblGold.ForeColor = Color.Goldenrod;
-            lblGold.Location = new Point(20, 195);
+            lblGold.Location = new Point(20, 225);
             lblGold.Name = "lblGold";
-            lblGold.Size = new Size(92, 31);
+            lblGold.Size = new Size(190, 60);
             lblGold.TabIndex = 2;
             lblGold.Text = "Altın: 0";
+            lblGold.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // lblSilver
             // 
-            lblSilver.AutoSize = true;
+            lblSilver.BackColor = Color.FromArgb(37, 46, 61);
             lblSilver.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold);
             lblSilver.ForeColor = Color.Silver;
-            lblSilver.Location = new Point(20, 120);
+            lblSilver.Location = new Point(20, 145);
             lblSilver.Name = "lblSilver";
-            lblSilver.Size = new Size(114, 31);
+            lblSilver.Size = new Size(190, 60);
             lblSilver.TabIndex = 1;
             lblSilver.Text = "Gümüş: 0";
+            lblSilver.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // lblCopper
             // 
-            lblCopper.AutoSize = true;
+            lblCopper.BackColor = Color.FromArgb(37, 46, 61);
             lblCopper.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold);
             lblCopper.ForeColor = Color.Peru;
-            lblCopper.Location = new Point(20, 45);
+            lblCopper.Location = new Point(20, 65);
             lblCopper.Name = "lblCopper";
-            lblCopper.Size = new Size(96, 31);
+            lblCopper.Size = new Size(190, 60);
             lblCopper.TabIndex = 0;
             lblCopper.Text = "Bakır: 0";
+            lblCopper.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // grpUpgrade
             // 
-            grpUpgrade.BackColor = Color.FromArgb(39, 47, 58);
+            grpUpgrade.BackColor = Color.FromArgb(28, 36, 49);
+            grpUpgrade.Controls.Add(lblUpgradeTitle);
             grpUpgrade.Controls.Add(lblNextLevel);
             grpUpgrade.Controls.Add(lblProduction);
             grpUpgrade.Controls.Add(btnBuyMachine);
@@ -307,8 +343,17 @@
             grpUpgrade.Name = "grpUpgrade";
             grpUpgrade.Size = new Size(270, 430);
             grpUpgrade.TabIndex = 4;
-            grpUpgrade.TabStop = false;
             grpUpgrade.Text = "Yükseltmeler";
+            // 
+            // lblUpgradeTitle
+            // 
+            lblUpgradeTitle.AutoSize = true;
+            lblUpgradeTitle.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 162);
+            lblUpgradeTitle.Location = new Point(20, 15);
+            lblUpgradeTitle.Name = "lblUpgradeTitle";
+            lblUpgradeTitle.Size = new Size(158, 28);
+            lblUpgradeTitle.TabIndex = 6;
+            lblUpgradeTitle.Text = "YÜKSELTMELER";
             // 
             // lblNextLevel
             // 
@@ -317,8 +362,8 @@
             lblNextLevel.Name = "lblNextLevel";
             lblNextLevel.Size = new Size(230, 60);
             lblNextLevel.TabIndex = 5;
-            lblNextLevel.Text = "Sonraki Seviye: 100 Puan";
-            lblNextLevel.TextAlign = ContentAlignment.MiddleCenter;
+            lblNextLevel.Text = "Sonraki Seviye: 500 Puan";
+            lblNextLevel.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // lblProduction
             // 
@@ -332,7 +377,10 @@
             // 
             // btnBuyMachine
             // 
-            btnBuyMachine.BackColor = Color.Goldenrod;
+            btnBuyMachine.BackColor = Color.FromArgb(234, 181, 77);
+            btnBuyMachine.FlatAppearance.BorderSize = 0;
+            btnBuyMachine.FlatStyle = FlatStyle.Flat;
+            btnBuyMachine.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold);
             btnBuyMachine.ForeColor = Color.Black;
             btnBuyMachine.Location = new Point(20, 185);
             btnBuyMachine.Name = "btnBuyMachine";
@@ -354,9 +402,12 @@
             // 
             // btnUpgradePickaxe
             // 
-            btnUpgradePickaxe.BackColor = Color.Goldenrod;
+            btnUpgradePickaxe.BackColor = Color.FromArgb(234, 181, 77);
+            btnUpgradePickaxe.FlatAppearance.BorderSize = 0;
+            btnUpgradePickaxe.FlatStyle = FlatStyle.Flat;
+            btnUpgradePickaxe.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold);
             btnUpgradePickaxe.ForeColor = Color.Black;
-            btnUpgradePickaxe.Location = new Point(20, 70);
+            btnUpgradePickaxe.Location = new Point(20, 85);
             btnUpgradePickaxe.Name = "btnUpgradePickaxe";
             btnUpgradePickaxe.Size = new Size(230, 50);
             btnUpgradePickaxe.TabIndex = 1;
@@ -368,7 +419,7 @@
             // 
             lblPickaxe.AutoSize = true;
             lblPickaxe.Font = new Font("Segoe UI", 10.8F, FontStyle.Regular, GraphicsUnit.Point, 162);
-            lblPickaxe.Location = new Point(20, 35);
+            lblPickaxe.Location = new Point(20, 48);
             lblPickaxe.Name = "lblPickaxe";
             lblPickaxe.Size = new Size(150, 25);
             lblPickaxe.TabIndex = 0;
@@ -383,7 +434,7 @@
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.FromArgb(32, 37, 45);
+            BackColor = Color.FromArgb(16, 20, 28);
             ClientSize = new Size(1082, 603);
             Controls.Add(grpUpgrade);
             Controls.Add(grpInventory);
@@ -400,7 +451,6 @@
             menuStrip1.ResumeLayout(false);
             menuStrip1.PerformLayout();
             grpPlayer.ResumeLayout(false);
-            grpPlayer.PerformLayout();
             grpMining.ResumeLayout(false);
             grpInventory.ResumeLayout(false);
             grpInventory.PerformLayout();
@@ -416,14 +466,14 @@
         private ToolStripMenuItem menuGame;
         private ToolStripMenuItem menuSave;
         private ToolStripMenuItem menuBack;
-        private GroupBox grpPlayer;
+        private Panel grpPlayer;
         private Label lblLevel;
         private Label lblScore;
         private Label lblMoney;
         private Label lblPlayer;
-        private GroupBox grpMining;
-        private GroupBox grpInventory;
-        private GroupBox grpUpgrade;
+        private Panel grpMining;
+        private Panel grpInventory;
+        private Panel grpUpgrade;
         private Button btnReflex;
         private Button btnMine;
         private Label lblMinePower;
@@ -441,5 +491,7 @@
         private System.Windows.Forms.Timer tmrProduction;
         private ProgressBar prgLevel;
         private Label lblMiningFeedback;
+        private Label lblInventoryTitle;
+        private Label lblUpgradeTitle;
     }
 }
